@@ -1,0 +1,1 @@
+var state = {page:'login',activeTab:'inbox',currentModel:'all',selectedConversation:'c1',selectedModel:'m1',selectedAsset:'a2',selectedAssets:['a2'],selectedGift:'g1',pickerModel:'m1',pickerSource:'chat',online:true,currentFilter:'All',inboxMode:'chats'};
