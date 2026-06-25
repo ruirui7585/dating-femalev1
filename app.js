@@ -157,21 +157,4 @@ function renderRatioDetail(){renderRatioDateRow();renderRatioModelTabs();var day
 function setOnline(v){state.online=v;renderWorkStatus();showToast(v?'Status updated: Online':'Status updated: Offline')}
 function showToast(text){const t=$('#toast');t.textContent=text;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),3000)}
 function updateAnnotation(){const page=state.page==='content_picker'?'content_picker':state.page;const a=annotations[page]||annotations.inbox;$('#notePageChips').innerHTML=`<span class="note-chip">currentModel: ${currentModelName()}</span><span class="note-chip">Inbox: ${state.inboxMode}</span>`+a.chips.map(c=>`<span class="note-chip">${c}</span>`).join('');$('#notePurpose').textContent=a.purpose;$('#noteRules').innerHTML=a.rules.map(r=>`<li>${r}</li>`).join('')}
-// ======================================================================
-// INIT: Load models from backend API, then render UI.
-// Models are sourced from femalebackend-mvp-v1/backend-config/model-config.json
-// No hardcoded model data in this file or data.js.
-// ======================================================================
-(function init() {
-  loadModels().then(function() {
-    renderAll();
-    updateAnnotation();
-    startCountdownTicker();
-    console.log('[init] UI rendered with ' + models.length + ' models from backend');
-  }).catch(function(err) {
-    console.error('[init] Failed to load models:', err);
-    renderAll(); // render with whatever we have (may be empty)
-    updateAnnotation();
-    startCountdownTicker();
-  });
-})();
+renderAll();updateAnnotation();startCountdownTicker();

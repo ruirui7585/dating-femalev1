@@ -1,49 +1,9 @@
-// === BACKEND CONFIG LOADER =============================================
-// Models are loaded from the backend config API at runtime.
-// No hardcoded model data. Backend is the single source of truth.
-// ========================================================================
-var BACKEND_API = 'http://localhost:5175';
-
-var models = [];
-
-function loadModels() {
-  return fetch(BACKEND_API + '/backend-config/model-config.json')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      models = (data.models || []).map(function(m) {
-        // Map backend schema to frontend runtime fields
-        return {
-          id:         m.id,
-          name:       m.name,
-          age:        m.age,
-          city:       m.city,
-          country:    m.country,
-          lbs:        m.lbs,
-          online:     m.online,
-          chats:      m.chats,
-          revenue:    m.revenue,
-          pending:    m.pending,
-          avatar:     m.avatar,
-          bio:        m.bio,
-          tags:       m.tags,
-          persona:    m.persona,
-          voice:      m.voice,
-          // Extended backend fields — available if needed
-          grade:      m.grade,
-          priority:   m.priority,
-          servingId:  m.servingId,
-          riskLevel:  m.riskLevel,
-          riskScore:  m.riskScore
-        };
-      });
-      console.log('[backend] Loaded ' + models.length + ' models from ' + BACKEND_API);
-      return models;
-    })
-    .catch(function(err) {
-      console.error('[backend] Model load failed:', err);
-      return models; // return whatever we have (empty on first load)
-    });
-}
+var models = [
+{id:'m1',name:'Zayna',age:24,city:'Dubai',country:'UAE',lbs:'Dubai Marina',online:true,chats:18,revenue:'$42.5',pending:3,avatar:'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',bio:'Warm, playful, loves coffee and late-night chats.',tags:['Sweet','Dubai','Warm Chat'],persona:'Gentle, playful, short replies. Avoid direct offline promises.',voice:'Soft, caring, light emoji.'},
+{id:'m2',name:'Lina',age:26,city:'Riyadh',country:'SA',lbs:'Riyadh Center',online:true,chats:11,revenue:'$36.0',pending:2,avatar:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80',bio:'Mature and calm. Likes music, travel, and quiet calls.',tags:['Mature','Riyadh','VIP Care'],persona:'Calm, caring, low emoji usage, suitable for VIP care.',voice:'Mature, steady, premium.'},
+{id:'m3',name:'Noor',age:23,city:'Doha',country:'QA',lbs:'Doha West Bay',online:false,chats:5,revenue:'$18.5',pending:1,avatar:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',bio:'Shy but responsive. Best for ice breaking.',tags:['Shy','Doha','New Match'],persona:'Short warm answers, ask light questions, avoid hard selling.',voice:'Shy, simple, gentle.'},
+{id:'m4',name:'Maya',age:25,city:'Kuwait City',country:'KW',lbs:'Salmiya',online:true,chats:9,revenue:'$31.0',pending:2,avatar:'https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=200&q=80',bio:'Confident, stylish, good at private content conversion.',tags:['Confident','Kuwait','Private'],persona:'Confident and warm, suitable for private moment after warm chat.',voice:'Confident, direct, warm.'}
+];
 var males = [
 {id:'u1',name:'Ahmed',age:31,country:'Saudi Arabia',distance:'4.8 km',payment:'Free',freeLeft:1,spend:'$0',intent:'High Intent',stage:'Warm Chat',avatar:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80'},
 {id:'u2',name:'Omar',age:34,country:'UAE',distance:'2.1 km',payment:'VIP',freeLeft:'∞',spend:'$89',intent:'VIP Care',stage:'VIP Care',avatar:'https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=160&q=80'},
